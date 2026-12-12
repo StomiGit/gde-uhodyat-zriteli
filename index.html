@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Где уходят зрители</title>
+<meta name="color-scheme" content="light dark">
+<script>const html=document.documentElement;
+const sys=window.matchMedia('(prefers-color-scheme: dark)');
+let choice='';
+try{choice=localStorage.getItem('astra-theme-v4')}catch{}
+function paint(){html.dataset.theme=choice||(sys.matches?'dark':'light')}
+paint();
+if(sys.addEventListener)sys.addEventListener('change',paint);
+</script>
+<style>
+:root{
+color-scheme:light;--bg:#fbf9f4;--card:#fff;--ink:#1d2521;--muted:#606761;--line:#deded4;--a:#b43c19;--r:#b73827;--g:#087151;--mint:#e3f3e9;--rose:#ffe9e2;--track:#efeee8;--solid:#1c3029;--on:#fff;--bar:#fbf9f4f5;--sun:#ffda69;--work:#192622
+}
+:root[data-theme=dark]{
+color-scheme:dark;--bg:#141917;--card:#202722;--ink:#f7f6ef;--muted:#bac3bb;--line:#3a453e;--a:#ff9677;--r:#ff9c89;--g:#7bdfb5;--mint:#18392c;--rose:#432920;--track:#39423b;--solid:#ffdb7c;--on:#202820;--bar:#141917f5;--work:#212e29
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body,figure,h1,h2,h3,p{margin:0}
+body{background:var(--bg);color:var(--ink);font:1.0625rem/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:-.012em;font-variant-numeric:tabular-nums}
+a,button{color:inherit;text-decoration:none}
+button{font:inherit;border:0;background:none;padding:0}
+button,a,summary{cursor:pointer;touch-action:manipulation}
+button:active,a:active{opacity:.76}
+a:hover,summary:hover{color:var(--a)}
+:focus-visible{outline:3px solid var(--a);outline-offset:3px}
+:target,button,a,summary,audio{scroll-margin:88px 0 16px}
+.wrap{width:min(1060px,91.6%);margin:auto}
+#theme,#close{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card)}
+#theme:hover,#close:hover{background:var(--track)}
+#menu,.sun,[data-theme=dark] .moon{display:none}
+[data-theme=dark] .sun{display:block}
+
+body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:1rem;letter-spacing:normal}
+img{display:block;width:100%;object-fit:cover;aspect-ratio:16/9;height:auto}
+button,a{-webkit-tap-highlight-color:transparent}
+button,a,.stage,.vid>div,.copy,figcaption,.caption,.bar,.duo>*,.bands>*,.source>div{min-width:0}
+header,.chan,.times,.tabs,.stage,dialog>div,.source,.sourceLine a,.subgroup,.status{display:flex;align-items:center}
+header,.times,dialog>div{justify-content:space-between;gap:14px}
+header{padding:9px 0;color:var(--muted);font-size:.94rem}
+header b{color:var(--ink)}
+.chan{border-bottom:1px solid var(--line);gap:30px}
+.chan button{line-height:1.2;font-size:1.08rem;font-weight:670;padding:12px 0 15px;border-bottom:3px solid transparent;margin-bottom:-1px;color:var(--muted)}
+.chan button[aria-pressed=true]{border-color:var(--ink);color:var(--ink)}
+h1,h2,h3{line-height:1.16;letter-spacing:-.03em;font-weight:720}
+h1,h2{font-size:clamp(1.42rem,3vw,1.9rem)}
+h3{font-size:1.21rem;letter-spacing:-.018em}
+section{padding:38px 0;border-bottom:1px solid var(--line)}
+section:last-child{padding-bottom:54px;border:0}
+.compare{padding:22px 0 30px}
+.times{margin-bottom:17px;flex-wrap:wrap}
+.tabs{gap:7px}
+.tabs button{font-weight:620;font-size:.95rem;background:var(--card);border:1px solid var(--line);padding:9px 16px;line-height:1.25;min-height:44px;border-radius:10px}
+.tabs button[aria-pressed=true]{background:var(--solid);color:var(--on);border-color:var(--solid)}
+.pairs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:16px}
+.pairs button{height:100%;text-wrap:balance}
+.green{--tone:var(--g);--tint:var(--mint);color:var(--g)}
+.red{--tone:var(--r);--tint:var(--rose);color:var(--r)}
+.vids,.duo,.bands,.cards,.stack{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.vid,.chart,.duo>*,.xc{background:var(--card);border:1px solid var(--line);border-radius:14px}
+.vid,.xc,.compare figure,.repeat .duo>a,.repeat figure{display:grid;align-items:center;gap:15px;overflow:hidden;padding:12px}
+.vid{position:relative;grid-template-columns:30% minmax(0,1fr);padding-right:34px}
+.vid .ext{position:absolute;right:13px;top:14px;color:var(--muted)}
+.vid img,.source img,.shot,.pic{border-radius:8px;overflow:hidden}
+.vid b,.desc{display:block;color:var(--ink);line-height:1.3}
+.vid b{margin:3px 0 4px;font-size:1.06rem;font-weight:690}
+.vid .status{gap:7px}
+.vid .status:before{content:"";display:inline-block;width:25px;border-top:4px solid currentColor}
+.vid.red .status:before{border-top-style:dashed}
+small,.norm,.axis{font-size:.9rem;color:var(--muted);line-height:1.35}
+small{display:block}
+.norm{font-weight:560}
+.status{font-size:.9rem;font-weight:710;line-height:1.2}
+.chart{margin:14px 0;padding:10px 12px 4px;color:var(--muted)}
+.axis{display:block;padding-left:4px;font-weight:600}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart text{font:14px system-ui,sans-serif;fill:var(--muted);text-anchor:middle}
+.chart text[text-anchor=end]{text-anchor:end}
+.guide{stroke:var(--muted);stroke-dasharray:3 5;opacity:.5}
+.grid{stroke:var(--line)}
+.chart polyline{stroke:currentColor;fill:none;stroke-width:3.3;stroke-linecap:round;stroke-linejoin:round}
+.chart .red{stroke-dasharray:8 6}
+.chart circle{fill:currentColor;stroke:var(--card);stroke-width:1.7;stroke-dasharray:none}
+.chart .value{font-size:17px;font-weight:750;fill:currentColor;stroke:var(--card);stroke-width:4px;stroke-dasharray:none;paint-order:stroke}
+.compare figure,.repeat figure,.repeat .duo>a{grid-template-columns:36% minmax(0,1fr);background:var(--tint);border-color:transparent}
+.shot,.pic{position:relative;display:block;width:100%;isolation:isolate}
+.pic{cursor:zoom-in}
+.time{position:absolute;bottom:5px;left:5px;font-weight:610;font-size:.78rem;color:#fff;background:#101411df;line-height:1.55;border-radius:5px;padding:1px 6px;white-space:nowrap;letter-spacing:.005em}
+.metric{font-size:1rem;font-weight:620;line-height:1.3;display:block;color:var(--tone);font-variant-numeric:tabular-nums}
+.metric strong{font-size:1.56rem;letter-spacing:-.032em;line-height:1.2;font-weight:760}
+figcaption .metric,.caption .metric{margin:4px 0}
+.desc{font-size:.98rem;font-weight:545}
+.subgroup{margin:24px 0 13px}
+.bands{gap:24px}
+.bands h3{margin-bottom:12px}
+.stack{grid-template-columns:1fr;align-content:start}
+.stack,.cards{row-gap:12px}
+.xc{grid-template-columns:32% minmax(0,1fr)}
+.xc .desc{margin:4px 0 6px}
+.xc .metric strong{font-size:1.4rem}
+.xc small{font-size:.86rem}
+.sourceLine{margin-bottom:14px}
+.sourceLine a{width:fit-content;gap:12px}
+.source{gap:12px}
+.source img{width:95px}
+.source .green{font-size:.88rem;font-weight:700;margin-right:5px}
+.source small{margin-top:3px}
+.strip{display:grid;gap:5px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.strip .pic img{aspect-ratio:1/1}
+.strip .time{font-size:.74rem;left:3px;bottom:4px;padding:1px 4px}
+.repeat figure{grid-template-columns:49% 1fr}
+.repeat .duo>a{grid-template-columns:49% 1fr}
+.repeat .duo>a img{aspect-ratio:2/1}
+.repeat .metric{font-size:1.04rem}
+.rail{height:10px;border-radius:8px;background:var(--line);position:relative}
+.rail i{background:var(--tone);height:100%;display:block;border-radius:8px}
+.rail:after{content:'';position:absolute;top:-4px;bottom:-4px;left:var(--norm);border-left:2px dashed var(--ink);filter:drop-shadow(1px 0 var(--card))}
+.caption .rail{margin-top:13px;height:7px;background:var(--card)}
+.typical{display:flex;align-items:center;gap:7px;margin-bottom:12px}
+.typical:before{content:'';width:24px;border-top:2px dashed currentColor}
+.stage{gap:24px;padding:12px 0}
+.stage+.stage{border-top:1px solid var(--line)}
+.stage .pic{width:126px;flex:none}
+.bar{display:grid;flex:1;align-items:center;gap:8px 10px;grid-template-columns:1fr auto}
+.bar>strong{color:var(--ink);line-height:1.2;font-size:1.05rem}
+.bar .rail{grid-column:1/-1}
+.bar .metric{white-space:nowrap}
+.bar .metric strong{font-size:1.38rem}
+dialog{background:var(--card);color:var(--ink);width:min(95vw,1040px);padding:0;border:0;border-radius:16px;box-shadow:0 12px 60px #0005}
+dialog::backdrop{background:#000c}
+dialog>div{padding:10px 16px;font-weight:600}
+#close{font-size:1.7rem}
+dialog img{width:100%;max-height:75vh;object-fit:contain;background:#101010;cursor:zoom-out;aspect-ratio:auto}
+@media (hover:hover){
+ .vid:hover,.xc:hover,.tabs button:hover,.repeat .duo>a:hover{border-color:currentColor}
+ .chan button:hover{color:var(--ink)}
+ .pic:hover img{filter:brightness(1.09)}
+}
+@media (max-width: 930px){
+ .wrap{width:94%}
+ .vid,.xc,.compare figure,.repeat figure,.repeat .duo>a{gap:10px;padding:10px}
+ .vid{padding-right:24px}
+ .vid .ext{width:15px;top:9px;right:8px}
+ .bands,.cards,.duo,.vids{gap:12px}
+ .vid b{font-size:1rem}
+ .tabs button{padding:8px 10px;font-size:.9rem}
+ .metric{font-size:.95rem}
+ .desc{font-size:.92rem}
+ .strip .time{font-size:.68rem}
+ .strip .pic img{aspect-ratio:4/5}
+ .repeat .duo>a img{aspect-ratio:8/5}
+}
+@media (max-width: 760px){
+ header{gap:8px;font-size:.85rem;line-height:1.35}
+ .chan{gap:22px}
+ .chan button{font-size:1rem}
+ .times{gap:10px;margin-bottom:13px}
+ section,.compare{padding:24px 0}
+ .compare{padding-top:18px}
+ .bands,.cards{grid-template-columns:1fr}
+ .bands{gap:20px}
+ .xc{grid-template-columns:min(32%,158px) minmax(0,1fr);padding:9px;gap:13px}
+ .cards,.stack{gap:10px}
+ .vids,.duo{gap:10px}
+ .vid,.compare figure,.repeat figure,.repeat .duo>a{display:flex;flex-direction:column;align-items:stretch;padding:0;gap:0;justify-content:flex-start;border-radius:12px}
+ .vid img,.compare figure .pic,.repeat .shot,.strip .pic{border-radius:0}
+ .vid>div,.compare figcaption,.repeat .caption{padding:11px}
+ .vid .ext{color:white;top:7px;right:7px;padding:3px;width:23px;height:23px;background:#101411cc;border-radius:50%}
+ .vid b{font-size:.96rem}
+ .vid small{font-size:.81rem}
+ .vid .status:before{width:20px;border-width:3px}
+ .strip{gap:2px}
+ .strip .pic img{aspect-ratio:1/1}
+ .strip .time{font-size:.72rem}
+ .repeat .duo>a img{aspect-ratio:2/1}
+ .repeat .caption{padding-bottom:18px}
+ .metric strong,.xc .metric strong{font-size:1.3rem}
+ .repeat .metric,.metric,.status{font-size:.91rem}
+ .chart{margin:10px 0;padding:9px 6px 3px}
+ .chart text{font-size:12px}
+ .chart .value{font-size:15px}
+ .chart polyline{stroke-width:2.9}
+ .norm,.axis{font-size:.86rem}
+ .stage{gap:15px}
+ .stage .pic{width:105px}
+}
+@media (max-width: 570px){
+ .wrap{width:93%}
+ .chan{justify-content:space-between;gap:8px}
+ .chan button{font-size:.95rem;flex:1}
+ .chan button:first-child{flex:1.45}
+ .tabs{gap:5px}
+ .ranges,.period{width:100%}
+ .ranges button,.period button{flex:1}
+ .pairs{margin:10px 0}
+ .pairs button{font-size:.82rem;padding:7px 4px;font-weight:600;overflow-wrap:anywhere}
+ .vids,.duo{gap:8px}
+ .vid>div,.compare figcaption,.repeat .caption{padding:10px}
+ .vid b{font-size:.92rem}
+ .compare .metric,.repeat .metric{font-size:.89rem}
+ .metric strong,.xc .metric strong{font-size:1.23rem}
+ .xc{gap:10px;padding:8px}
+ .xc .desc{margin:3px 0}
+ .xc small{font-size:.8rem}
+ .xc .shot img{aspect-ratio:4/3}
+ .time{font-size:.74rem;padding:1px 4px;left:4px;bottom:4px}
+ .status,.desc{font-size:.88rem}
+ .stage .pic{width:23%}
+ .stage{gap:11px}
+ .bar{gap:9px 4px}
+ .bar>strong,.bar .metric{font-size:.86rem;letter-spacing:-.025em}
+ .bar .metric strong{font-size:1rem}
+ .rail{height:8px}
+ .source img{width:75px}
+ .source small{font-size:.82rem}
+}
+@media (max-width: 390px){
+ .pairs{grid-template-columns:1fr}
+ .pairs button{font-size:.88rem;min-height:44px}
+ .bar{grid-template-columns:1fr;gap:5px}
+ .bar .rail{margin-top:3px}
+ .strip .time{font-size:.66rem;left:1px;padding:0 2px}
+ .time{font-size:.7rem;left:2px}
+}
+
+.stack,.cards{grid-auto-rows:1fr}
+.vid:hover,.xc:hover,.repeat .duo>a:hover{color:var(--tone)}
+.vid:hover b,.xc:hover .desc,.repeat .duo>a:hover .desc{text-decoration:underline;text-underline-offset:3px}
+.pic:focus-visible{outline-offset:-3px}
+@media (min-width:761px){
+ .vid{min-height:115px}
+ .xc{min-height:119px}
+}
+@media (max-width:760px){
+ .stack,.cards{grid-auto-rows:auto}
+ .xc{min-height:112px}
+ .compare figure .pic,.compare .vid>img{flex:none}
+}
+
+
+#cuStart .green{--tone:var(--g);--tint:var(--mint);color:var(--tone)}
+#cuStart .red{--tone:#684899;--tint:#eee8f8;color:var(--tone)}
+[data-theme=dark] #cuStart .red{--tone:#cbb6ff;--tint:#342c47}
+#cuStart .vid .status{font-size:.875rem}
+#cuStart .vid .status:before{flex:none}
+#cuStart .chart .red{stroke-dasharray:8 6}
+#cuStart img,#cuStarts img{aspect-ratio:240/114}
+#cuStarts .stack{margin-top:12px}
+#cuStarts .bands h3{color:var(--muted);font-size:1rem}
+#cuStarts .metric{color:var(--ink)}
+.overview,.eggstep{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.overview:hover,.eggstep:hover,.peak:hover{color:var(--ink);border-color:var(--muted)}
+.shots,.eggline{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}
+.overview .copy{padding:14px 16px}
+.overview .desc{font-size:1.04rem;margin:5px 0}
+.reachnums{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);margin-top:12px;padding-top:10px;font-size:.86rem;color:var(--muted);gap:8px}
+.reachnums b{display:block;color:var(--ink);font-size:1.1rem;white-space:nowrap}
+.eggline{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.eggstep .copy{padding:12px}
+.eggstep .desc{margin-top:6px}
+.eggstep .shot{border-radius:0}
+#cuStarts .peak .shot img{aspect-ratio:16/9}
+@media (max-width:760px){
+ .reachnums{grid-template-columns:1fr;gap:4px}
+ .reachnums b{display:inline;font-size:.98rem}
+ .eggline{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .overview .copy,.eggstep .copy{padding:10px}
+ .overview .desc{font-size:.93rem}
+ #cuStart .vid .status{font-size:.81rem}
+ .shots img{object-fit:cover}
+ #cuStarts .shots img{aspect-ratio:1/1}
+ #cuStarts .peak .shot img{aspect-ratio:4/3}
+}
+@media(max-width:480px){
+ .reach .overview{display:grid;grid-template-rows:auto 1fr}
+ .reach .overview .copy{display:flex;flex-direction:column}
+ .reach .overview small{margin-bottom:10px;font-size:.82rem}
+ .reach .reachnums{margin-top:auto;font-size:.8rem}
+ .reachnums b{display:block}
+ #cuStart .vid .status:before{width:13px}
+}
+
+</style></head><body id="top"><header class="wrap"><p><b>Ушли 12 из 100</b> — из каждых 100 зрителей в начале отрезка к концу ушли 12. Меньше — лучше.</p><button id="theme" type="button" aria-label="Переключить тему"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path class="moon" d="M21 13A9 9 0 0 1 11 3a7.5 7.5 0 0 0 10 10Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1m0-14-1 1M6 18l-1 1"/></g></svg></button>
+</header><nav class="chan wrap"><button type="button" data-t="cm" aria-pressed="true">Кулинарные шедевры</button><button type="button" data-t="cu" aria-pressed="false">Кулинариум</button></nav><main class="wrap" id="cm">
+<section class="compare" id="start"><div class="times"><h1>Хит против провала</h1><div role="group" aria-label="Длина графика" class="tabs ranges"><button type="button" data-range="0" aria-pressed="true">Первая минута</button><button type="button" data-range="1" aria-pressed="false">Весь ролик</button></div></div><div role="group" aria-label="Пара роликов" class="tabs pairs"><button type="button" data-pick="0" aria-pressed="true">Зразы и котлеты с сыром</button><button type="button" data-pick="1" aria-pressed="false">Две пиццы</button><button type="button" data-pick="2" aria-pressed="false">Зразы и блинчики</button></div><div class="moment" id="pair0" data-pair="2,18" ><div class="vids"><a class="vid green" href="https://www.youtube.com/watch?v=pufj_V7B3Vo" target="_blank" rel="noopener" aria-label="Зразы · 6,9 млн просмотров · Открыть видео"><img src="img/t_pufj_V7B3Vo.jpg" alt="Обложка: Зразы"><div><span class="status">Хит</span><b>Зразы</b><small>6,9 млн просмотров</small></div><svg aria-hidden="true" class="ext" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M5 5h10v10"></path></svg></a><a class="vid red" href="https://www.youtube.com/watch?v=TA6HcQ8L4eE" target="_blank" rel="noopener" aria-label="Котлеты с сыром · 28 тыс. просмотров · Открыть видео"><img src="img/t_TA6HcQ8L4eE.jpg" alt="Обложка: Котлеты с сыром"><div><span class="status">Провал</span><b>Котлеты с сыром</b><small>28 тыс. просмотров</small></div><svg aria-hidden="true" class="ext" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M5 5h10v10"></path></svg></a></div><div class="chart"></div><div class="duo"><figure class="green"><button type="button" class="pic" data-caption="№2 · 0:08 · Зразы с курицей и грибами" aria-label="Увеличить. №2 · 0:08 · Зразы с курицей и грибами. Разбили второе яйцо"><img width="854" height="480" loading="eager" src="img/02-00800.jpg" alt="Разбили второе яйцо"><span class="time">0:00–0:30</span></button><figcaption><span class="status">Хорошо</span><b class="metric">ушёл <strong>41</strong> из 100</b><span class="desc">Зразы начинаются с яиц в миске</span></figcaption></figure><figure class="red"><button type="button" class="pic" data-caption="№18 · 0:08 · Котлеты с сырной начинкой" aria-label="Увеличить. №18 · 0:08 · Котлеты с сырной начинкой. Режут картошку"><img width="854" height="480" loading="eager" src="img/18-00800.jpg" alt="Режут картошку"><span class="time">0:00–0:30</span></button><figcaption><span class="status">Плохо</span><b class="metric">ушёл <strong>51</strong> из 100</b><span class="desc">Котлеты начинаются с нарезки картошки</span></figcaption></figure></div></div>
+<div class="moment" id="pair1" data-pair="1,24" hidden><div class="vids"><a class="vid green" href="https://www.youtube.com/watch?v=KPqSQxiX8fA" target="_blank" rel="noopener" aria-label="Пицца из картошки · 15,7 млн просмотров · Открыть видео"><img src="img/t_KPqSQxiX8fA.jpg" alt="Обложка: Пицца из картошки"><div><span class="status">Хит</span><b>Пицца из картошки</b><small>15,7 млн просмотров</small></div><svg aria-hidden="true" class="ext" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M5 5h10v10"></path></svg></a><a class="vid red" href="https://www.youtube.com/watch?v=WGFxMB2wLqo" target="_blank" rel="noopener" aria-label="Пицца на противне · 16 тыс. просмотров · Открыть видео"><img src="img/t_WGFxMB2wLqo.jpg" alt="Обложка: Пицца на противне"><div><span class="status">Провал</span><b>Пицца на противне</b><small>16 тыс. просмотров</small></div><svg aria-hidden="true" class="ext" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M5 5h10v10"></path></svg></a></div><div class="chart"></div><div class="duo"><figure class="green"><button type="button" class="pic" data-caption="№1 · 0:13 · Пицца из 5 картофелин" aria-label="Увеличить. №1 · 0:13 · Пицца из 5 картофелин. Яйца взбивают венчиком"><img width="854" height="480" loading="eager" src="img/01-01300.jpg" alt="Яйца взбивают венчиком"><span class="time">0:00–0:30</span></button><figcaption><span class="status">Хорошо</span><b class="metric">ушли <strong>40</strong> из 100</b><span class="desc">Хит начинается: взбивают яйца</span></figcaption></figure><figure class="red"><button type="button" class="pic" data-caption="№24 · 0:14 · Пицца с томатами" aria-label="Увеличить. №24 · 0:14 · Пицца с томатами. Трут картошку"><img width="854" height="480" loading="eager" src="img/24-01400.jpg" alt="Трут картошку"><span class="time">0:00–0:30</span></button><figcaption><span class="status">Плохо</span><b class="metric">ушли <strong>49</strong> из 100</b><span class="desc">Провал начинается: трут картошку</span></figcaption></figure></div></div>
+<div class="moment" id="pair2" data-pair="2,8" hidden><div class="vids"><a class="vid green" href="https://www.youtube.com/watch?v=pufj_V7B3Vo" target="_blank" rel="noopener" aria-label="Зразы · 6,9 млн просмотров · Открыть видео"><img src="img/t_pufj_V7B3Vo.jpg" alt="Обложка: Зразы"><div><span class="status">Хит</span><b>Зразы</b><small>6,9 млн просмотров</small></div><svg aria-hidden="true" class="ext" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M5 5h10v10"></path></svg></a><a class="vid red" href="https://www.youtube.com/watch?v=v-xqmOVjznY" target="_blank" rel="noopener" aria-label="Блинчики с курицей · 163 тыс. просмотров · Открыть видео"><img src="img/t_v-xqmOVjznY.jpg" alt="Обложка: Блинчики с курицей"><div><span class="status">Провал</span><b>Блинчики с курицей</b><small>163 тыс. просмотров</small></div><svg aria-hidden="true" class="ext" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M5 5h10v10"></path></svg></a></div><div class="chart"></div><div class="duo"><figure class="green"><button type="button" class="pic" data-caption="№2 · 0:08 · Зразы с курицей и грибами" aria-label="Увеличить. №2 · 0:08 · Зразы с курицей и грибами. Разбили второе яйцо"><img width="854" height="480" loading="eager" src="img/02-00800.jpg" alt="Разбили второе яйцо"><span class="time">0:00–0:30</span></button><figcaption><span class="status">Хорошо</span><b class="metric">ушёл <strong>41</strong> из 100</b><span class="desc">Зразы начинаются с яиц в миске</span></figcaption></figure><figure class="red"><button type="button" class="pic" data-caption="№8 · 0:14 · Блинчики с курицей" aria-label="Увеличить. №8 · 0:14 · Блинчики с курицей. Наполняют кастрюлю"><img width="854" height="480" loading="eager" src="img/08-01400.jpg" alt="Наполняют кастрюлю"><span class="time">0:00–0:30</span></button><figcaption><span class="status">Плохо</span><b class="metric">ушли <strong>55</strong> из 100</b><span class="desc">Блинчики начинаются с воды в кастрюле</span></figcaption></figure></div></div></section>
+<section id="starts"><div class="times"><h2>Начало</h2><span class="norm">К 0:30</span></div><div class="bands"><div><h3 class="green">Ушли меньше 40 из 100</h3><div class="stack"><a class="xc green" href="https://www.youtube.com/watch?v=KbEZV1yMdss" target="_blank" rel="noopener"><div class="shot"><img src="img/open-ks09-01.jpg" alt="Второе яйцо в стеклянной форме" width="240" height="114"></div><div class="copy"><b class="metric">ушли <strong>29</strong> из 100</b><span class="desc">Второе яйцо · картошка с 0:32</span><small>Бабушкин рецепт · 117 тыс. ↗</small></div></a>
+<a class="xc green" href="https://www.youtube.com/watch?v=zqAQLMgA5dE" target="_blank" rel="noopener"><div class="shot"><img src="img/open-ks06-02.jpg" alt="В миску с яйцами сыплют приправу" width="240" height="114"></div><div class="copy"><b class="metric">ушли <strong>36</strong> из 100</b><span class="desc">Приправа в яйца, затем венчик и мука</span><small>Картошка с яйцами · 704 тыс. ↗</small></div></a>
+<a class="xc green" href="https://www.youtube.com/watch?v=_IjdBcNL8GE" target="_blank" rel="noopener"><div class="shot"><img src="img/s__IjdBcNL8GE.jpg" alt="необычная нарезка: картошка в крышке" loading="lazy"></div><div class="copy"><b class="metric">ушли <strong>37</strong> из 100</b><span class="desc">необычная нарезка: картошка в крышке</span><small>Картошка, сыр и курица · 17 тыс. ↗</small></div></a>
+<a class="xc green" href="https://www.youtube.com/watch?v=PXjRb2DZP9I" target="_blank" rel="noopener"><div class="shot"><img src="img/open-ks05-02.jpg" alt="Яйца с паприкой" width="240" height="114"></div><div class="copy"><b class="metric">ушли <strong>39</strong> из 100</b><span class="desc">Яйца с паприкой</span><small>Котлеты из картошки и яиц · 944 тыс. ↗</small></div></a></div></div><div><h3 class="red">Ушли 50 из 100 и больше</h3><div class="stack"><a class="xc red" href="https://www.youtube.com/watch?v=5ea-2VaAfR4" target="_blank" rel="noopener"><div class="shot"><img src="img/s_5ea-2VaAfR4.jpg" alt="нож с первой секунды" loading="lazy"></div><div class="copy"><b class="metric">ушли <strong>62</strong> из 100</b><span class="desc">нож с первой секунды</span><small>Кармашки с начинкой · 27 тыс. ↗</small></div></a>
+<a class="xc red" href="https://www.youtube.com/watch?v=SgelKlj-GK4" target="_blank" rel="noopener"><div class="shot"><img src="img/s_SgelKlj-GK4.jpg" alt="фарш в миске" loading="lazy"></div><div class="copy"><b class="metric">ушли <strong>57</strong> из 100</b><span class="desc">фарш в миске</span><small>Фрикадельки · 3,5 тыс. ↗</small></div></a>
+<a class="xc red" href="https://www.youtube.com/watch?v=AAroU6wB9YU" target="_blank" rel="noopener"><div class="shot"><img src="img/open-ks13-02.jpg" alt="Венчик в стеклянной миске" width="240" height="114"></div><div class="copy"><b class="metric">ушли <strong>56</strong> из 100</b><span class="desc">Венчик в глубокой миске · нож после 0:21</span><small>Хрустящая картошка · 54 тыс. ↗</small></div></a>
+<a class="xc red" href="https://www.youtube.com/watch?v=5Q0CkP-Ma-A" target="_blank" rel="noopener"><div class="shot"><img src="img/s_5Q0CkP-Ma-A.jpg" alt="картошка в кастрюле" loading="lazy"></div><div class="copy"><b class="metric">ушли <strong>55</strong> из 100</b><span class="desc">картошка в кастрюле</span><small>Картошка на сыре · 34 тыс. ↗</small></div></a>
+<a class="xc red" href="https://www.youtube.com/watch?v=P60xiwfT0EI" target="_blank" rel="noopener"><div class="shot"><img src="img/s_P60xiwfT0EI.jpg" alt="нож с первой секунды" loading="lazy"></div><div class="copy"><b class="metric">ушли <strong>54</strong> из 100</b><span class="desc">нож с первой секунды</span><small>Пицца с 4 яйцами · 88 тыс. ↗</small></div></a>
+<a class="xc red" href="https://www.youtube.com/watch?v=kmpFHM8eT04" target="_blank" rel="noopener"><div class="shot"><img src="img/open-ks03-02.jpg" alt="Яйца взбивают венчиком" width="240" height="114"></div><div class="copy"><b class="metric">ушли <strong>50</strong> из 100</b><span class="desc">Венчик в форме · картошка с 0:18</span><small>Мясные котлеты в сливках · 1,7 млн ↗</small></div></a></div></div></div></section>
+<section id="repeat" class="repeat"><div class="times"><h2>Повторы</h2><span class="norm">Обычно за 30 с уходят 6 из 100</span></div><div class="sourceLine"><a href="https://www.youtube.com/watch?v=4lt2IVpNbnc" target="_blank" rel="noopener"><div class="source"><img src="img/t_4lt2IVpNbnc.jpg" alt="Обложка: Сырные конверты"><div><span class="green">Хит</span> <b>Сырные конверты</b><small>1,5 млн просмотров · жарят блины, 3:30–4:30</small></div></div><svg aria-hidden="true" class="ext" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M5 5h10v10"/></svg></a></div><div class="duo"><figure class="green"><div class="strip"><button type="button" class="pic" data-caption="№4 · 3:38 · Сырные конверты" aria-label="Увеличить. №4 · 3:38 · Сырные конверты. Разлили тесто"><img width="854" height="480" loading="eager" src="img/04-21800.jpg" alt="Разлили тесто"><span class="time">3:30–4:00</span></button><button type="button" class="pic" data-caption="№4 · 3:54 · Сырные конверты" aria-label="Увеличить. №4 · 3:54 · Сырные конверты. Перевернули"><img width="854" height="480" loading="lazy" src="img/04-23400.jpg" alt="Перевернули"></button></div><div class="caption"><span class="status">Хорошо</span><b class="metric">Ушли <strong>7</strong> из 100</b><span class="desc">Первый блин</span><div class="rail" style="--norm:24%"><i style="width:28%"></i></div></div></figure><figure class="red"><div class="strip"><button type="button" class="pic" data-caption="№4 · 4:05 · Сырные конверты" aria-label="Увеличить. №4 · 4:05 · Сырные конверты. Опять тесто"><img width="854" height="480" loading="eager" src="img/04-24500.jpg" alt="Опять тесто"><span class="time">4:00–4:30</span></button><button type="button" class="pic" data-caption="№4 · 4:28 · Сырные конверты" aria-label="Увеличить. №4 · 4:28 · Сырные конверты. Третий блин"><img width="854" height="480" loading="lazy" src="img/04-26800.jpg" alt="Третий блин"></button></div><div class="caption"><span class="status">Плохо</span><b class="metric">Ушли <strong>22</strong> из 100</b><span class="desc">Второй и третий</span><div class="rail" style="--norm:24%"><i style="width:88%"></i></div></div></figure></div></section>
+<section id="more"><h2>Отвалы в середине</h2><div class="times subgroup"><h3>Нарезка и тёрка</h3><span class="norm">Обычно за 30 с уходят 6 из 100</span></div><div class="cards"><a class="xc red" href="https://www.youtube.com/watch?v=5Q0CkP-Ma-A&amp;t=60s" target="_blank" rel="noopener"><div class="shot"><img src="img/m_5Q0CkP-Ma-A_13.jpg" alt="трут сыр" loading="lazy"><span class="time">1:00–1:30</span></div><div class="copy"><b class="metric">ушли <strong>31</strong> из 100</b><span class="desc">трут сыр</span><small>Картошка на сыре · 34 тыс. ↗</small></div></a>
+<a class="xc red" href="https://www.youtube.com/watch?v=6B9Izir6hwo&amp;t=153s" target="_blank" rel="noopener"><div class="shot"><img src="img/m_6B9Izir6hwo_35.jpg" alt="режут картошку кубиками" loading="lazy"><span class="time">2:33–3:02</span></div><div class="copy"><b class="metric">ушли <strong>26</strong> из 100</b><span class="desc">режут картошку кубиками</span><small>Тунец с яйцами · 17 тыс. ↗</small></div></a>
+<a class="xc red" href="https://www.youtube.com/watch?v=5Q0CkP-Ma-A&amp;t=234s" target="_blank" rel="noopener"><div class="shot"><img src="img/m_5Q0CkP-Ma-A_50.jpg" alt="режут салат и помидоры" loading="lazy"><span class="time">3:54–4:24</span></div><div class="copy"><b class="metric">ушли <strong>26</strong> из 100</b><span class="desc">режут салат и помидоры</span><small>Картошка на сыре · 34 тыс. ↗</small></div></a>
+<a class="xc red" href="https://www.youtube.com/watch?v=NmhatXkiU1I&amp;t=211s" target="_blank" rel="noopener"><div class="shot"><img src="img/m_NmhatXkiU1I_34.jpg" alt="режут грибы" loading="lazy"><span class="time">3:31–3:59</span></div><div class="copy"><b class="metric">ушли <strong>25</strong> из 100</b><span class="desc">режут грибы</span><small>Куриный рулет · 11 тыс. ↗</small></div></a>
+<a class="xc red" href="https://www.youtube.com/watch?v=KbEZV1yMdss&amp;t=392s" target="_blank" rel="noopener"><div class="shot"><img src="img/m_KbEZV1yMdss_46.jpg" alt="со сковороды обратно к доске, режут лук" loading="lazy"><span class="time">6:32–6:59</span></div><div class="copy"><b class="metric">ушли <strong>25</strong> из 100</b><span class="desc">со сковороды обратно к доске, режут лук</span><small>Бабушкин рецепт · 117 тыс. ↗</small></div></a>
+<a class="xc red" href="https://www.youtube.com/watch?v=mfIB_bq9Hww&amp;t=244s" target="_blank" rel="noopener"><div class="shot"><img src="img/m_mfIB_bq9Hww_43.jpg" alt="режут картошку" loading="lazy"><span class="time">4:04–4:33</span></div><div class="copy"><b class="metric">ушли <strong>23</strong> из 100</b><span class="desc">режут картошку</span><small>Яйца с тунцом · 11 тыс. ↗</small></div></a>
+<a class="xc red" href="https://www.youtube.com/watch?v=jXVHRum0nUk&amp;t=191s" target="_blank" rel="noopener"><div class="shot"><img src="img/m_jXVHRum0nUk_30.jpg" alt="режут курицу" loading="lazy"><span class="time">3:11–3:38</span></div><div class="copy"><b class="metric">ушли <strong>23</strong> из 100</b><span class="desc">режут курицу</span><small>Пицца из 2 картофелин · 36 тыс. ↗</small></div></a></div><div class="times subgroup"><h3>Повтор порций</h3></div><div class="cards"><a class="xc red" href="https://www.youtube.com/watch?v=fMgtOXw40e4&amp;t=320s" target="_blank" rel="noopener"><div class="shot"><img src="img/m_fMgtOXw40e4_68.jpg" alt="жарят вторую партию драников" loading="lazy"><span class="time">5:20–5:50</span></div><div class="copy"><b class="metric">ушли <strong>28</strong> из 100</b><span class="desc">жарят вторую партию драников</span><small>Драники с ветчиной · 25 тыс. ↗</small></div></a>
+<a class="xc red" href="https://www.youtube.com/watch?v=5ea-2VaAfR4&amp;t=285s" target="_blank" rel="noopener"><div class="shot"><img src="img/m_5ea-2VaAfR4_57.jpg" alt="лепят ещё один кармашек" loading="lazy"><span class="time">4:45–5:16</span></div><div class="copy"><b class="metric">ушли <strong>27</strong> из 100</b><span class="desc">лепят ещё один кармашек</span><small>Кармашки с начинкой · 27 тыс. ↗</small></div></a>
+<a class="xc red" href="https://www.youtube.com/watch?v=RopJVhv5U08&amp;t=432s" target="_blank" rel="noopener"><div class="shot"><img src="img/m_RopJVhv5U08_81.jpg" alt="панируют следующие котлеты" loading="lazy"><span class="time">7:12–7:40</span></div><div class="copy"><b class="metric">ушли <strong>25</strong> из 100</b><span class="desc">панируют следующие котлеты</span><small>Картофельные котлеты · 179 тыс. ↗</small></div></a>
+<a class="xc red" href="https://www.youtube.com/watch?v=PXjRb2DZP9I&amp;t=354s" target="_blank" rel="noopener"><div class="shot"><img src="img/m_PXjRb2DZP9I_61.jpg" alt="лепят котлеты одну за другой" loading="lazy"><span class="time">5:54–6:25</span></div><div class="copy"><b class="metric">ушли <strong>23</strong> из 100</b><span class="desc">лепят котлеты одну за другой</span><small>Котлеты из картошки и яиц · 944 тыс. ↗</small></div></a>
+<a class="xc red" href="https://www.youtube.com/watch?v=kacMaUnj7KY&amp;t=367s" target="_blank" rel="noopener"><div class="shot"><img src="img/m_kacMaUnj7KY_76.jpg" alt="панируют ещё порции" loading="lazy"><span class="time">6:07–6:38</span></div><div class="copy"><b class="metric">ушли <strong>23</strong> из 100</b><span class="desc">панируют ещё порции</span><small>Кармашки с фаршем · 13 тыс. ↗</small></div></a></div><div class="times subgroup"><h3>Фарш и специи</h3></div><div class="cards"><a class="xc red" href="https://www.youtube.com/watch?v=SgelKlj-GK4&amp;t=83s" target="_blank" rel="noopener"><div class="shot"><img src="img/m_SgelKlj-GK4_18.jpg" alt="долго мнут фарш руками" loading="lazy"><span class="time">1:23–1:52</span></div><div class="copy"><b class="metric">ушли <strong>25</strong> из 100</b><span class="desc">долго мнут фарш руками</span><small>Фрикадельки · 3,5 тыс. ↗</small></div></a>
+<a class="xc red" href="https://www.youtube.com/watch?v=bWpnYVDYepo&amp;t=55s" target="_blank" rel="noopener"><div class="shot"><img src="img/m_bWpnYVDYepo_11.jpg" alt="сыпят специи в фарш" loading="lazy"><span class="time">0:55–1:22</span></div><div class="copy"><b class="metric">ушли <strong>25</strong> из 100</b><span class="desc">сыпят специи в фарш</span><small>Фарш со сливками · 43 тыс. ↗</small></div></a>
+<a class="xc red" href="https://www.youtube.com/watch?v=kL8X4g5OlpY&amp;t=118s" target="_blank" rel="noopener"><div class="shot"><img src="img/m_kL8X4g5OlpY_26.jpg" alt="жарят фарш куском" loading="lazy"><span class="time">1:58–2:29</span></div><div class="copy"><b class="metric">ушли <strong>26</strong> из 100</b><span class="desc">жарят фарш куском</span><small>Картошка в формочках · 16 тыс. ↗</small></div></a></div></section>
+<section class="cooking" id="map"><div class="times"><h2>Этапы готовки</h2><div role="group" aria-label="Потери за отрезок" class="tabs period"><button type="button" data-period="0" aria-pressed="true">За 15 секунд</button><button type="button" data-period="1" aria-pressed="false">За 30 секунд</button></div></div><div class="norm typical">Обычно уходят 3 из 100</div><div class="map" style="--norm:37.5%"><div class="stage red" data-short="8" data-long="15"><button type="button" class="pic" data-caption="№31 · 1:58 · Куриный рулет" aria-label="Увеличить. №31 · 1:58 · Куриный рулет. Горка тёртого сыра"><img width="854" height="480" loading="lazy" src="img/31-11800.jpg" alt="Горка тёртого сыра"></button><div class="bar"><strong>Нарезка и тёрка</strong><b class="metric">Ушли <strong>8</strong> из 100</b><div class="rail"><i style="width:100.0%"></i></div></div></div><div class="stage red" data-short="5" data-long="10"><button type="button" class="pic" data-caption="№4 · 9:52 · Сырные конверты" aria-label="Увеличить. №4 · 9:52 · Сырные конверты. Зелень и приправы в соусе"><img width="854" height="480" loading="lazy" src="img/04-59200.jpg" alt="Зелень и приправы в соусе"></button><div class="bar"><strong>Соус</strong><b class="metric">Ушли <strong>5</strong> из 100</b><div class="rail"><i style="width:62.5%"></i></div></div></div><div class="stage green" data-short="2" data-long="5"><button type="button" class="pic" data-caption="№2 · 3:04 · Зразы с курицей и грибами" aria-label="Увеличить. №2 · 3:04 · Зразы с курицей и грибами. Яйца вливают в картошку"><img width="854" height="480" loading="lazy" src="img/02-18450.jpg" alt="Яйца вливают в картошку"></button><div class="bar"><strong>Смешивание</strong><b class="metric">Ушли <strong>2</strong> из 100</b><div class="rail"><i style="width:25.0%"></i></div></div></div><div class="stage green" data-short="2" data-long="5"><button type="button" class="pic" data-caption="№4 · 8:51 · Сырные конверты" aria-label="Увеличить. №4 · 8:51 · Сырные конверты. Сворачивают блин с начинкой"><img width="854" height="480" loading="lazy" src="img/04-53100.jpg" alt="Сворачивают блин с начинкой"></button><div class="bar"><strong>Лепка и сборка</strong><b class="metric">Ушли <strong>2</strong> из 100</b><div class="rail"><i style="width:25.0%"></i></div></div></div><div class="stage green" data-short="2" data-long="4"><button type="button" class="pic" data-caption="№1 · 1:12 · Пицца из 5 картофелин" aria-label="Увеличить. №1 · 1:12 · Пицца из 5 картофелин. Разминают картошку"><img width="854" height="480" loading="lazy" src="img/01-07200.jpg" alt="Разминают картошку"></button><div class="bar"><strong>Пюре</strong><b class="metric">Ушли <strong>2</strong> из 100</b><div class="rail"><i style="width:25.0%"></i></div></div></div><div class="stage green" data-short="2" data-long=""><button type="button" class="pic" data-caption="№9 · 2:20 · Картофельные котлеты с сосиской" aria-label="Увеличить. №9 · 2:20 · Картофельные котлеты с сосиской. Овощи в кипящей воде"><img width="854" height="480" loading="lazy" src="img/09-14000.jpg" alt="Овощи в кипящей воде"></button><div class="bar"><strong>Варка</strong><b class="metric">Ушли <strong>2</strong> из 100</b><div class="rail"><i style="width:25.0%"></i></div></div></div><div class="stage green" data-short="1" data-long="5"><button type="button" class="pic" data-caption="№4 · 3:56 · Сырные конверты" aria-label="Увеличить. №4 · 3:56 · Сырные конверты. Блин после переворота"><img width="854" height="480" loading="lazy" src="img/04-23600.jpg" alt="Блин после переворота"></button><div class="bar"><strong>Жарка</strong><b class="metric">Ушёл <strong>1</strong> из 100</b><div class="rail"><i style="width:12.5%"></i></div></div></div></div></section>
+</main><main class="wrap" id="cu" hidden>
+<section class="compare" id="cuStart"><div class="times"><h1>Сравнение начала</h1><div class="tabs ranges" id="cuRange" role="group" aria-label="Длина графика"><button type="button" data-r="60" aria-pressed="true">Первая минута</button><button type="button" data-r="0" aria-pressed="false">Весь ролик</button></div></div><div class="tabs pairs" id="cuPairs" role="group" aria-label="Пара роликов"><button type="button" data-k="0" aria-pressed="true">Полоски и комок</button><button type="button" data-k="1" aria-pressed="false">Миска и сковорода</button><button type="button" data-k="2" aria-pressed="false">Два венчика</button></div><div class="moment" id="cuPair0" data-pair="ioCNGb1Yltk,Qjxxmu4y0Pk"><div class="vids"><a class="vid green" href="https://www.youtube.com/watch?v=ioCNGb1Yltk" target="_blank" rel="noopener"><img src="img/open-cu02-00.jpg" alt="Красные полоски фарша" width="240" height="114"><div><span class="status">Красные полоски фарша</span><b>Картофельная запеканка с фаршем</b><small>408 тыс. просмотров</small></div><svg aria-hidden="true" class="ext" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M5 5h10v10"></path></svg></a><a class="vid red" href="https://www.youtube.com/watch?v=Qjxxmu4y0Pk" target="_blank" rel="noopener"><img src="img/open-cu12-00.jpg" alt="Светлый комок фарша" width="240" height="114"><div><span class="status">Светлый комок фарша</span><b>Картошка с фаршем под бешамелью</b><small>1,4 тыс. просмотров</small></div><svg aria-hidden="true" class="ext" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M5 5h10v10"></path></svg></a></div><div class="chart"></div><div class="duo"><figure class="green"><button type="button" class="pic" data-caption="Картофельная запеканка с фаршем · Полоски разделяют лопаткой" aria-label="Увеличить. Полоски разделяют лопаткой"><img src="img/open-cu02-02.jpg" alt="Полоски разделяют лопаткой" width="240" height="114"></button><figcaption><span class="status">К 0:30</span><b class="metric">Ушли <strong>47</strong> из 100</b><span class="desc">Полоски разделяют лопаткой</span></figcaption></figure><figure class="red"><button type="button" class="pic" data-caption="Картошка с фаршем под бешамелью · Комок разминают в масле" aria-label="Увеличить. Комок разминают в масле"><img src="img/open-cu12-01.jpg" alt="Комок разминают в масле" width="240" height="114"></button><figcaption><span class="status">К 0:30</span><b class="metric">Ушли <strong>56</strong> из 100</b><span class="desc">Комок разминают в масле</span></figcaption></figure></div></div>
+<div class="moment" id="cuPair1" data-pair="V3KKnuEbtyg,sNkrTJaAQHU" hidden><div class="vids"><a class="vid green" href="https://www.youtube.com/watch?v=V3KKnuEbtyg" target="_blank" rel="noopener"><img src="img/open-cu03-00.jpg" alt="Розовый пласт в стекле" width="240" height="114"><div><span class="status">Розовый пласт в стекле</span><b>Каннеллони с фаршем</b><small>149 тыс. просмотров</small></div><svg aria-hidden="true" class="ext" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M5 5h10v10"></path></svg></a><a class="vid red" href="https://www.youtube.com/watch?v=sNkrTJaAQHU" target="_blank" rel="noopener"><img src="img/open-cu08-00.jpg" alt="Красный фарш в сковороде" width="240" height="114"><div><span class="status">Красный фарш в сковороде</span><b>Запеканка с помидорами</b><small>6,8 тыс. просмотров</small></div><svg aria-hidden="true" class="ext" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M5 5h10v10"></path></svg></a></div><div class="chart"></div><div class="duo"><figure class="green"><button type="button" class="pic" data-caption="Каннеллони с фаршем · К фаршу добавляют два яйца" aria-label="Увеличить. К фаршу добавляют два яйца"><img src="img/open-cu03-02.jpg" alt="К фаршу добавляют два яйца" width="240" height="114"></button><figcaption><span class="status">К 0:30</span><b class="metric">Ушли <strong>44</strong> из 100</b><span class="desc">К фаршу добавляют два яйца</span></figcaption></figure><figure class="red"><button type="button" class="pic" data-caption="Запеканка с помидорами · Фарш разминают крупным планом" aria-label="Увеличить. Фарш разминают крупным планом"><img src="img/open-cu08-01.jpg" alt="Фарш разминают крупным планом" width="240" height="114"></button><figcaption><span class="status">К 0:30</span><b class="metric">Ушли <strong>58</strong> из 100</b><span class="desc">Фарш разминают крупным планом</span></figcaption></figure></div></div>
+<div class="moment" id="cuPair2" data-pair="d2h-YTkqQgA,InSSRjGowHM" hidden><div class="vids"><a class="vid green" href="https://www.youtube.com/watch?v=d2h-YTkqQgA" target="_blank" rel="noopener"><img src="img/open-cu10-00.jpg" alt="Яйцо в миске на подставке" width="240" height="114"><div><span class="status">Яйцо в миске на подставке</span><b>Макароны с фаршем под сыром</b><small>3,3 тыс. просмотров</small></div><svg aria-hidden="true" class="ext" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M5 5h10v10"></path></svg></a><a class="vid red" href="https://www.youtube.com/watch?v=InSSRjGowHM" target="_blank" rel="noopener"><img src="img/open-cu11-00.jpg" alt="Яйцо и рука у подставки" width="240" height="114"><div><span class="status">Яйцо и рука у подставки</span><b>Бабушкина запеканка</b><small>2,6 тыс. просмотров</small></div><svg aria-hidden="true" class="ext" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M5 5h10v10"></path></svg></a></div><div class="chart"></div><div class="duo"><figure class="green"><button type="button" class="pic" data-caption="Макароны с фаршем под сыром · Крупно разбивают яйца" aria-label="Увеличить. Крупно разбивают яйца"><img src="img/open-cu10-01.jpg" alt="Крупно разбивают яйца" width="240" height="114"></button><figcaption><span class="status">К 0:30</span><b class="metric">Ушли <strong>47</strong> из 100</b><span class="desc">Крупно разбивают яйца</span></figcaption></figure><figure class="red"><button type="button" class="pic" data-caption="Бабушкина запеканка · Общий план, затем венчик" aria-label="Увеличить. Общий план, затем венчик"><img src="img/open-cu11-01.jpg" alt="Общий план, затем венчик" width="240" height="114"></button><figcaption><span class="status">К 0:30</span><b class="metric">Ушли <strong>55</strong> из 100</b><span class="desc">Общий план, затем венчик</span></figcaption></figure></div></div>
+</section>
+<section id="cuStarts"><h2>Начало</h2><div class="times subgroup"><h3>Две запеканки из макарон</h3><span class="norm">К 0:30</span></div><div class="duo reach"><a class="overview" href="https://www.youtube.com/watch?v=90Ueqqtp3Ik" target="_blank" rel="noopener"><div class="shots"><img src="img/open-cu01-00.jpg" alt="Сливочное масло тает" width="240" height="114"><img src="img/open-cu01-03.jpg" alt="Ровный пласт фарша в пене" width="240" height="114"></div><div class="copy"><b class="metric">Ушли <strong>53</strong> из 100</b><span class="desc">Сначала масло, затем фарш</span><small>Запеканка из макарон с фаршем ↗</small><div class="reachnums"><div><b>4 060 987</b> показов</div><div><b>622 252</b> просмотров</div></div></div></a><a class="overview" href="https://www.youtube.com/watch?v=57PItp6qOOA" target="_blank" rel="noopener"><div class="shots"><img src="img/open-cu09-00.jpg" alt="Блок фарша на тарелке" width="240" height="114"><img src="img/open-cu09-03.jpg" alt="Фарш разламывают в сковороде" width="240" height="114"></div><div class="copy"><b class="metric">Ушли <strong>63</strong> из 100</b><span class="desc">Сразу фарш, затем крупные куски</span><small>Макароны с фаршем ↗</small><div class="reachnums"><div><b>25 883</b> показов</div><div><b>3 920</b> просмотров</div></div></div></a></div><div class="times subgroup"><h3>Бабушкина запеканка · яйцо и зелёный лук</h3></div><div class="eggline"><a class="eggstep" href="https://www.youtube.com/watch?v=InSSRjGowHM" target="_blank" rel="noopener"><div class="shot"><img src="img/open-cu11-00.jpg" alt="Яйцо в миске" width="240" height="114"><span class="time">0:00–0:05</span></div><div class="copy"><b class="metric">Ушёл <strong>21</strong> из 100</b><span class="desc">Яйцо в миске ↗</span></div></a><a class="eggstep" href="https://www.youtube.com/watch?v=InSSRjGowHM&amp;t=5s" target="_blank" rel="noopener"><div class="shot"><img src="img/open-cu11-01.jpg" alt="Венчик крупно" width="240" height="114"><span class="time">0:05–0:11</span></div><div class="copy"><b class="metric">Ушли <strong>13</strong> из 100</b><span class="desc">Венчик крупно ↗</span></div></a><a class="eggstep" href="https://www.youtube.com/watch?v=InSSRjGowHM&amp;t=10s" target="_blank" rel="noopener"><div class="shot"><img src="img/open-cu11-02.jpg" alt="Венчик сверху" width="240" height="114"><span class="time">0:11–0:16</span></div><div class="copy"><b class="metric">Ушли <strong>13</strong> из 100</b><span class="desc">Венчик сверху ↗</span></div></a><a class="eggstep" href="https://www.youtube.com/watch?v=InSSRjGowHM&amp;t=15s" target="_blank" rel="noopener"><div class="shot"><img src="img/open-cu11-03.jpg" alt="Режут зелёный лук" width="240" height="114"><span class="time">0:16–0:21</span></div><div class="copy"><b class="metric">Ушли <strong>11</strong> из 100</b><span class="desc">Режут зелёный лук ↗</span></div></a></div><div class="times subgroup"><h3>Самый резкий спад первой минуты</h3></div><div class="bands"><div><h3>В первые секунды</h3><div class="stack"><a class="xc peak" href="https://www.youtube.com/watch?v=57PItp6qOOA" target="_blank" rel="noopener"><div class="shot"><img src="img/open-cu09-00.jpg" alt="Плотный блок на тарелке" width="240" height="114"><span class="time">0:00–0:05</span></div><div class="copy"><b class="metric">Ушёл <strong>21</strong> из 100</b><span class="desc">Плотный блок на тарелке</span><small>Макароны с фаршем · 3,9 тыс. ↗</small></div></a>
+<a class="xc peak" href="https://www.youtube.com/watch?v=InSSRjGowHM" target="_blank" rel="noopener"><div class="shot"><img src="img/open-cu11-00.jpg" alt="Яйцо в миске, рука у подставки" width="240" height="114"><span class="time">0:00–0:05</span></div><div class="copy"><b class="metric">Ушёл <strong>21</strong> из 100</b><span class="desc">Яйцо в миске, рука у подставки</span><small>Бабушкина запеканка · 2,6 тыс. ↗</small></div></a>
+<a class="xc peak" href="https://www.youtube.com/watch?v=sNkrTJaAQHU" target="_blank" rel="noopener"><div class="shot"><img src="img/open-cu08-00.jpg" alt="Лопатка в рыхлом фарше" width="240" height="114"><span class="time">0:00–0:05</span></div><div class="copy"><b class="metric">Ушли <strong>17</strong> из 100</b><span class="desc">Лопатка в рыхлом фарше</span><small>Запеканка с помидорами · 6,8 тыс. ↗</small></div></a>
+<a class="xc peak" href="https://www.youtube.com/watch?v=Qjxxmu4y0Pk" target="_blank" rel="noopener"><div class="shot"><img src="img/open-cu12-00.jpg" alt="Комок фарша в масле" width="240" height="114"><span class="time">0:00–0:05</span></div><div class="copy"><b class="metric">Ушли <strong>16</strong> из 100</b><span class="desc">Комок фарша в масле</span><small>Картошка с фаршем под бешамелью · 1,4 тыс. ↗</small></div></a>
+<a class="xc peak" href="https://www.youtube.com/watch?v=k43WrU3VfY8" target="_blank" rel="noopener"><div class="shot"><img src="img/open-cu06-00.jpg" alt="Картошка в кастрюле" width="240" height="114"><span class="time">0:00–0:07</span></div><div class="copy"><b class="metric">Ушли <strong>13</strong> из 100</b><span class="desc">Картошка в кастрюле</span><small>Картошка с фаршем и помидорами · 18 тыс. ↗</small></div></a>
+<a class="xc peak" href="https://www.youtube.com/watch?v=D7ByuNCsOpw" target="_blank" rel="noopener"><div class="shot"><img src="img/open-cu07-00.jpg" alt="Рука с маслом над сковородой" width="240" height="114"><span class="time">0:00–0:05</span></div><div class="copy"><b class="metric">Ушли <strong>12</strong> из 100</b><span class="desc">Рука с маслом над сковородой</span><small>Курица на пюре · 14 тыс. ↗</small></div></a>
+</div></div><div><h3>Ближе к 0:15</h3><div class="stack"><a class="xc peak" href="https://www.youtube.com/watch?v=90Ueqqtp3Ik&amp;t=9s" target="_blank" rel="noopener"><div class="shot"><img src="img/open-cu01-02.jpg" alt="Масло пенится в сковороде" width="240" height="114"><span class="time">0:10–0:15</span></div><div class="copy"><b class="metric">Ушли <strong>16</strong> из 100</b><span class="desc">Масло пенится в сковороде</span><small>Запеканка из макарон с фаршем · 622 тыс. ↗</small></div></a>
+<a class="xc peak" href="https://www.youtube.com/watch?v=-Az4ldv16FM&amp;t=10s" target="_blank" rel="noopener"><div class="shot"><img src="img/open-cu05-02.jpg" alt="Сливочное масло в сотейнике" width="240" height="114"><span class="time">0:10–0:16</span></div><div class="copy"><b class="metric">Ушли <strong>16</strong> из 100</b><span class="desc">Сливочное масло в сотейнике</span><small>Курица с картошкой · 32 тыс. ↗</small></div></a>
+<a class="xc peak" href="https://www.youtube.com/watch?v=ioCNGb1Yltk&amp;t=10s" target="_blank" rel="noopener"><div class="shot"><img src="img/open-cu02-02.jpg" alt="Лопатка разделяет полоски" width="240" height="114"><span class="time">0:10–0:16</span></div><div class="copy"><b class="metric">Ушли <strong>14</strong> из 100</b><span class="desc">Лопатка разделяет полоски</span><small>Картофельная запеканка с фаршем · 408 тыс. ↗</small></div></a>
+<a class="xc peak" href="https://www.youtube.com/watch?v=V3KKnuEbtyg&amp;t=9s" target="_blank" rel="noopener"><div class="shot"><img src="img/open-cu03-02.jpg" alt="Второй желток на фарше" width="240" height="114"><span class="time">0:10–0:15</span></div><div class="copy"><b class="metric">Ушли <strong>14</strong> из 100</b><span class="desc">Второй желток на фарше</span><small>Каннеллони с фаршем · 149 тыс. ↗</small></div></a>
+<a class="xc peak" href="https://www.youtube.com/watch?v=ntKqudzvtqE&amp;t=11s" target="_blank" rel="noopener"><div class="shot"><img src="img/open-cu04-02.jpg" alt="Лопатка разделяет полоски" width="240" height="114"><span class="time">0:12–0:17</span></div><div class="copy"><b class="metric">Ушли <strong>14</strong> из 100</b><span class="desc">Лопатка разделяет полоски</span><small>Запеканка с фаршем и овощами · 33 тыс. ↗</small></div></a>
+<a class="xc peak" href="https://www.youtube.com/watch?v=d2h-YTkqQgA&amp;t=10s" target="_blank" rel="noopener"><div class="shot"><img src="img/open-cu10-02.jpg" alt="Венчик в яичной смеси" width="240" height="114"><span class="time">0:10–0:15</span></div><div class="copy"><b class="metric">Ушли <strong>14</strong> из 100</b><span class="desc">Венчик в яичной смеси</span><small>Макароны с фаршем под сыром · 3,3 тыс. ↗</small></div></a>
+</div></div></div></section>
+<section id="cuRepeat" class="repeat"><div class="times"><h2>Повторы</h2><span class="norm">Обычно за 30 с уходят 5 из 100</span></div><div class="sourceLine"><div class="source"><img src="img/t_V3KKnuEbtyg.jpg" alt="Обложка: Каннеллони с фаршем"><div><span class="green">Хит</span> <b>Каннеллони с фаршем</b><small>149 тыс. просмотров</small></div></div></div><div class="duo"><a class="green" href="https://www.youtube.com/watch?v=V3KKnuEbtyg&amp;t=106s" target="_blank" rel="noopener"><div class="shot"><img src="img/cm_V3KKnuEbtyg_24.jpg" alt="фарш кладут в пакет — новый приём" loading="lazy"><span class="time">1:46–2:16</span></div><div class="caption"><span class="status">Хорошо</span><b class="metric">почти никто не ушёл</b><span class="desc">фарш кладут в пакет — новый приём ↗</span></div></a><a class="red" href="https://www.youtube.com/watch?v=V3KKnuEbtyg&amp;t=136s" target="_blank" rel="noopener"><div class="shot"><img src="img/cm_V3KKnuEbtyg_30.jpg" alt="заполняют трубочки одну за другой" loading="lazy"><span class="time">2:16–2:46</span></div><div class="caption"><span class="status">Плохо</span><b class="metric">ушли <strong>23</strong> из 100</b><span class="desc">заполняют трубочки одну за другой ↗</span></div></a></div></section>
+<section id="cuMore"><h2>Отвалы в середине</h2><div class="times subgroup"><h3>Нарезка в середине</h3><span class="norm">Обычно за 30 с уходят 5 из 100</span></div><div class="cards"><a class="xc red" href="https://www.youtube.com/watch?v=Qjxxmu4y0Pk&amp;t=70s" target="_blank" rel="noopener"><div class="shot"><img src="img/cm_Qjxxmu4y0Pk_15.jpg" alt="режут картошку кружками" loading="lazy"><span class="time">1:10–1:40</span></div><div class="copy"><b class="metric">ушли <strong>27</strong> из 100</b><span class="desc">режут картошку кружками</span><small>Картошка с фаршем под бешамелью · 1,4 тыс. ↗</small></div></a>
+<a class="xc red" href="https://www.youtube.com/watch?v=d2h-YTkqQgA&amp;t=50s" target="_blank" rel="noopener"><div class="shot"><img src="img/cm_d2h-YTkqQgA_12.jpg" alt="режут лук" loading="lazy"><span class="time">0:50–1:21</span></div><div class="copy"><b class="metric">ушли <strong>28</strong> из 100</b><span class="desc">режут лук</span><small>Макароны с фаршем под сыром · 3,3 тыс. ↗</small></div></a>
+<a class="xc red" href="https://www.youtube.com/watch?v=d2h-YTkqQgA&amp;t=146s" target="_blank" rel="noopener"><div class="shot"><img src="img/cm_d2h-YTkqQgA_31.jpg" alt="режут помидоры" loading="lazy"><span class="time">2:26–2:56</span></div><div class="copy"><b class="metric">ушли <strong>19</strong> из 100</b><span class="desc">режут помидоры</span><small>Макароны с фаршем под сыром · 3,3 тыс. ↗</small></div></a>
+<a class="xc red" href="https://www.youtube.com/watch?v=-Az4ldv16FM&amp;t=88s" target="_blank" rel="noopener"><div class="shot"><img src="img/cm_-Az4ldv16FM_20.jpg" alt="режут лук" loading="lazy"><span class="time">1:28–2:00</span></div><div class="copy"><b class="metric">ушли <strong>19</strong> из 100</b><span class="desc">режут лук</span><small>Курица с картошкой · 32 тыс. ↗</small></div></a>
+<a class="xc red" href="https://www.youtube.com/watch?v=ioCNGb1Yltk&amp;t=57s" target="_blank" rel="noopener"><div class="shot"><img src="img/cm_ioCNGb1Yltk_14.jpg" alt="режут картошку" loading="lazy"><span class="time">0:57–1:28</span></div><div class="copy"><b class="metric">ушли <strong>18</strong> из 100</b><span class="desc">режут картошку</span><small>Картофельная запеканка с фаршем · 408 тыс. ↗</small></div></a></div><div class="times subgroup"><h3>Салат в конце</h3><span class="norm">Обычно за 30 с уходят 6 из 100</span></div><div class="cards"><a class="xc red" href="https://www.youtube.com/watch?v=d2h-YTkqQgA&amp;t=333s" target="_blank" rel="noopener"><div class="shot"><img src="img/cm_d2h-YTkqQgA_70.jpg" alt="режут краснокочанную капусту" loading="lazy"><span class="time">5:33–6:03</span></div><div class="copy"><b class="metric">ушли <strong>35</strong> из 100</b><span class="desc">режут краснокочанную капусту</span><small>Макароны с фаршем под сыром · 3,3 тыс. ↗</small></div></a>
+<a class="xc red" href="https://www.youtube.com/watch?v=57PItp6qOOA&amp;t=406s" target="_blank" rel="noopener"><div class="shot"><img src="img/cm_57PItp6qOOA_80.jpg" alt="режут огурцы и помидоры" loading="lazy"><span class="time">6:46–7:18</span></div><div class="copy"><b class="metric">ушли <strong>23</strong> из 100</b><span class="desc">режут огурцы и помидоры</span><small>Макароны с фаршем · 3,9 тыс. ↗</small></div></a>
+<a class="xc red" href="https://www.youtube.com/watch?v=-Az4ldv16FM&amp;t=364s" target="_blank" rel="noopener"><div class="shot"><img src="img/cm_-Az4ldv16FM_72.jpg" alt="режут огурцы" loading="lazy"><span class="time">6:04–6:35</span></div><div class="copy"><b class="metric">ушли <strong>23</strong> из 100</b><span class="desc">режут огурцы</span><small>Курица с картошкой · 32 тыс. ↗</small></div></a>
+<a class="xc red" href="https://www.youtube.com/watch?v=k43WrU3VfY8&amp;t=456s" target="_blank" rel="noopener"><div class="shot"><img src="img/cm_k43WrU3VfY8_70.jpg" alt="режут помидоры и лук" loading="lazy"><span class="time">7:36–8:09</span></div><div class="copy"><b class="metric">ушли <strong>23</strong> из 100</b><span class="desc">режут помидоры и лук</span><small>Картошка с фаршем и помидорами · 18 тыс. ↗</small></div></a>
+<a class="xc red" href="https://www.youtube.com/watch?v=D7ByuNCsOpw&amp;t=319s" target="_blank" rel="noopener"><div class="shot"><img src="img/cm_D7ByuNCsOpw_64.jpg" alt="режут помидоры и огурцы" loading="lazy"><span class="time">5:19–5:50</span></div><div class="copy"><b class="metric">ушли <strong>22</strong> из 100</b><span class="desc">режут помидоры и огурцы</span><small>Курица на пюре · 14 тыс. ↗</small></div></a>
+<a class="xc red" href="https://www.youtube.com/watch?v=Qjxxmu4y0Pk&amp;t=374s" target="_blank" rel="noopener"><div class="shot"><img src="img/cm_Qjxxmu4y0Pk_76.jpg" alt="режут моцареллу и огурцы" loading="lazy"><span class="time">6:14–6:43</span></div><div class="copy"><b class="metric">ушли <strong>19</strong> из 100</b><span class="desc">режут моцареллу и огурцы</span><small>Картошка с фаршем под бешамелью · 1,4 тыс. ↗</small></div></a></div></section>
+<section class="cooking" id="cuMap"><div class="times"><h2>Этапы готовки</h2><span class="norm">За 30 секунд</span></div><div class="norm typical">Обычно уходят 6 из 100</div><div class="map" style="--norm:50%"><div class="stage red" ><button type="button" class="pic" data-caption="Нарезка" aria-label="Увеличить. Нарезка"><img src="img/cst_Qjxxmu4y0Pk_16.jpg" alt="Нарезка" loading="lazy"></button><div class="bar"><strong>Нарезка</strong><b class="metric">ушли <strong>11</strong> из 100</b><div class="rail"><i style="width:91.7%"></i></div></div></div><div class="stage green" ><button type="button" class="pic" data-caption="Варка" aria-label="Увеличить. Варка"><img src="img/cst_ioCNGb1Yltk_20.jpg" alt="Варка" loading="lazy"></button><div class="bar"><strong>Варка</strong><b class="metric">ушли <strong>6</strong> из 100</b><div class="rail"><i style="width:50.0%"></i></div></div></div><div class="stage green" ><button type="button" class="pic" data-caption="Жарка" aria-label="Увеличить. Жарка"><img src="img/cst_90Ueqqtp3Ik_5.jpg" alt="Жарка" loading="lazy"></button><div class="bar"><strong>Жарка</strong><b class="metric">ушли <strong>5</strong> из 100</b><div class="rail"><i style="width:41.7%"></i></div></div></div><div class="stage green" ><button type="button" class="pic" data-caption="Соус" aria-label="Увеличить. Соус"><img src="img/cst_Qjxxmu4y0Pk_45.jpg" alt="Соус" loading="lazy"></button><div class="bar"><strong>Соус</strong><b class="metric">ушли <strong>3</strong> из 100</b><div class="rail"><i style="width:25.0%"></i></div></div></div><div class="stage green" ><button type="button" class="pic" data-caption="Лепка, сборка" aria-label="Увеличить. Лепка, сборка"><img src="img/cst_V3KKnuEbtyg_29.jpg" alt="Лепка, сборка" loading="lazy"></button><div class="bar"><strong>Лепка, сборка</strong><b class="metric">ушли <strong>3</strong> из 100</b><div class="rail"><i style="width:25.0%"></i></div></div></div><div class="stage green" ><button type="button" class="pic" data-caption="Смешивание" aria-label="Увеличить. Смешивание"><img src="img/cst_d2h-YTkqQgA_3.jpg" alt="Смешивание" loading="lazy"></button><div class="bar"><strong>Смешивание</strong><b class="metric">ушли <strong>2</strong> из 100</b><div class="rail"><i style="width:16.7%"></i></div></div></div><div class="stage green" ><button type="button" class="pic" data-caption="Пюре" aria-label="Увеличить. Пюре"><img src="img/cst_D7ByuNCsOpw_47.jpg" alt="Пюре" loading="lazy"></button><div class="bar"><strong>Пюре</strong><b class="metric">почти никто</b><div class="rail"><i style="width:3.3%"></i></div></div></div></div></section>
+</main><dialog aria-labelledby="info"><div><p id="info"></p><button id="close" aria-label="Закрыть" type="button">×</button></div><img alt=""></dialog>
+<script>
+const series={"1":[484,60.2,[92.82,85.24,83.04,73.79,68.8,63.81,59.54,57.13,55.15,52.16,50.9,49.63,48.93,48.78,48.75,49.39,50.16,51.24,51.71,51.26,50.9,50.71,49.91,46.86,44.5,44.63,42.87,42.21,40.99,40.01,39.35,38.84,37,35.27,34.33,33.65,33.74,33.17,33.13,32.85,31.5,30.21,29.76,29.29,29.03,28.98,28.66,27.93,27.64,27.68,27.48,27.47,25.93,24.66,23.69,23.59,23.42,23.4,23.88,24.27,21.92,21.41,20.66,20.33,20.5,20.55,20.61,20.66,20.34,20.35,20.5,20.43,20.8,21.26,21.22,21.65,21.92,22.27,22.27,21.28,20.9,21.04,21.69,22.09,22.65,21.89,20.98,20.3,19.51,19.29,19.36,19.18,19.59,19.97,20.18,20.03,19.65,18.63,15.98,13.87]],"2":[590,59.2,[91.18,86.43,82.05,71.07,65.22,58.68,53.82,51.15,48.76,47.21,45.43,43.97,43,40.65,40.22,37.77,37.46,36.87,34.57,33.78,33.37,33.13,32.69,32.58,32.12,32.07,32.16,32.33,32.27,31.67,31.61,32.12,32.38,32.48,32.05,30.5,29.74,29.34,28.99,26.96,25.84,25.45,25.24,24.26,22.38,21.45,21.57,20.09,20.11,19.94,19.84,17.74,16.91,16.43,16.16,16.09,15.82,15.64,15.55,15.5,15.4,14.88,14.54,14.47,14.49,13.83,13.21,13.2,13.24,13.12,13.2,13.43,13.57,13.47,13.22,12.64,11.58,10.82,10.63,10.76,8.94,8.36,7.89,7.7,7.48,7.29,7.01,6.78,6.59,6.55,6.42,6.19,6.1,5.93,5.89,5.75,5.75,5.27,4.7,4.05]],"8":[547,45.1,[92.5,82.67,75.6,57.93,49.6,44.36,41.39,39.17,36.88,36.35,35.61,32.99,32.55,31.88,31.92,32.27,32.6,31.88,31.95,32.01,31.26,32.33,32.36,33.19,33.45,33.41,33.69,33.06,32.22,31.99,31.62,30.94,31.61,30.67,30.28,29.17,28.88,28.49,27.91,26.96,24.94,24.42,23.74,23.37,21.47,20.88,20.78,21.06,21.02,19.76,19.01,18.59,18.72,19.11,19.29,18.11,17.65,17.24,17.33,17.61,17.57,17.8,16.59,16.63,17.02,17.77,16.48,15.89,15.19,15.1,15.49,15.39,14.8,15.03,15.39,16.04,16.23,16.13,16.09,16.01,16.26,16.63,17.18,17.85,18.54,18.62,17.83,17.18,17.1,16.52,16.32,15.89,15.48,15.07,14.92,14.45,13.58,12.08,9.55,8.31]],"18":[514,49.3,[96.5,79.51,69.85,60.64,55.83,51.48,48.8,47.61,45.35,45.04,44.5,44.19,46.14,41.48,41.29,42.18,41.46,41.31,41.66,41.12,41.54,41.19,40.32,37.51,36.44,36.14,36.32,35.85,35.53,35.56,35.57,35.81,36.13,36.75,37.92,39.68,41.51,42.55,42.15,40.39,38.98,38.94,37.17,36.56,34.67,34.81,35.31,35.34,34.5,32.77,31.67,30.92,30.13,29.51,27.88,27.22,26.78,27.18,26.53,26.52,25.54,23.76,22.86,22.84,23.06,23.57,24.78,24.38,22.17,21.6,21.36,21.13,20.87,20.85,21.48,21.91,22.3,22.89,23,23.07,22.17,21.51,20,19.9,20.27,20.6,20.31,20.15,20.04,20.09,19.93,19.98,20.46,20.51,20.81,19.93,18.8,17.66,14.82,12.59]],"24":[553,51.3,[96.68,78.63,69.3,59.12,52.87,51.55,49.51,48.45,47.26,46.61,51.97,44.35,43.98,43.33,42.56,41.13,39.37,38.27,37.75,36.71,36.91,37,35.77,34.99,34.8,33.83,31.12,30.46,30.5,30.35,30.41,29.44,28.19,27.62,27.62,27.57,27.95,27.94,28.14,28.02,28.2,28.27,28.62,29.48,28.91,27.43,25.77,24.37,23.75,23.21,22.64,22.71,22.66,22.06,21.64,20.87,20.87,20.7,20.98,20.2,19.14,19.36,19.63,19.83,21.25,21.2,19.41,19.38,18.99,18.31,18.66,18.96,19.93,20.18,20.5,21.81,19.26,18.31,18.52,18.49,18.87,19.18,19.68,19.96,19.93,18.41,17.52,17.08,16.73,16.45,17.35,17.62,17.52,17.94,17.69,15.83,14.22,12.38,9.83,8.11]],"90Ueqqtp3Ik":[488,46.9,[92.45,81.8,77.38,64.78,56.58,51.41,46.59,42.76,39.36,36.67,35.03,33.57,32.17,31.34,30.58,29.57,29.05,28.49,27.91,27.4,26.66,25.64,24.75,24.22,23.73,23.61,23.35,23.02,22.66,22.55,22.51,22.24,21.98,21.28,20.79,20.64,20.46,20.17,20.08,19.96,19.19,19,18.8,18.69,18.6,18.61,18.47,18.04,17.91,17.73,17.75,17.58,17.47,17.2,17.23,17.35,17.62,17.92,17.77,17.77,17.89,17.98,18.05,17.92,17.94,18.15,18.1,18.46,18.14,18.29,18.55,18.44,17.94,17.72,17.52,17.38,17.36,17.04,16.78,16.64,16.4,16.18,15.38,14.97,15,14.99,15.03,14.98,14.22,14.09,13.98,14.35,14.23,14.16,13.84,12.58,11.44,9.27,7.68,6.79]],"57PItp6qOOA":[521,36.7,[92.45,72.91,62.46,53.12,44.88,39.6,36.69,33.74,31.36,30.36,29.41,28.3,26.98,27.24,26.66,25.77,25.45,25.18,24.76,24.29,24.18,24.5,23.97,23.28,22.97,22.33,22.18,22.02,21.33,21.12,19.69,19.22,19.17,18.95,19.32,19.32,18.74,18.48,17.95,17.9,17.9,18.43,17.95,18.48,19.8,20.01,20.86,20.91,20.17,20.59,20.54,20.59,20.75,21.01,21.65,21.65,21.33,21.7,21.7,21.59,21.17,21.38,21.17,21.65,21.01,20.86,20.54,20.96,19.59,19.59,18.8,18.59,17.9,17.42,16.58,17.32,16.84,16.84,17.11,16.21,15.1,14.63,14.31,13.83,13.09,13.57,13.52,13.67,12.99,13.41,13.89,14.26,14.57,14.63,14.94,14.99,13.94,11.77,9.4,8.61]],"ioCNGb1Yltk":[520,52.7,[94.52,85.88,80.04,68.69,62.31,56.61,52.44,49.1,46.07,44.32,42.94,41.75,41,40.2,38.91,37.25,35.65,34.4,33.9,33.35,32.99,32.24,31.85,31.72,31.53,31.39,30.95,30.96,30.67,30.61,30.25,29.91,28.42,27.83,27.17,26.82,26.74,26.91,26.72,25.55,25.26,25.19,24.73,24.91,24.91,25.23,25.25,25.43,25.29,25.2,25.26,25.1,25.06,23.96,23.68,23.51,23.7,23.88,24.07,24.36,24.62,25.21,25.54,26.08,26.61,27.17,27.02,25.95,25.21,24.63,23.73,23.24,23.53,23.44,22.62,22.43,22.18,22.03,21.94,21.82,21.65,21.38,21.03,20.86,19.93,19.71,19.52,19.6,19.44,19.36,18.65,18.06,17.55,17.15,16.87,15.59,14.14,12.65,11.27,10.01]],"Qjxxmu4y0Pk":[498,43.9,[95,80.21,71.88,60.21,53.75,46.88,43.13,41.67,38.33,35.83,33.54,31.46,29.38,30.63,29.79,28.33,25.42,24.58,23.33,22.5,21.67,22.29,22.29,22.5,22.08,21.46,21.25,20,20.63,20.42,19.79,19.38,18.96,20,19.79,19.17,19.58,19.38,20,19.79,19.38,18.13,18.96,18.96,18.54,18.54,20,18.54,18.13,17.71,17.5,16.88,16.46,16.67,17.08,17.08,16.04,16.04,16.04,15.42,15.21,14.58,14.58,13.96,14.79,14.58,15.21,15,15.21,13.33,13.75,13.75,12.71,12.08,13.54,13.54,12.5,11.88,11.88,11.25,11.46,10.83,11.67,11.67,11.67,11.67,11.88,11.67,11.67,10.83,11.67,12.29,13.13,12.5,11.25,11.25,10.63,9.17,7.92,7.08]],"V3KKnuEbtyg":[487,55.6,[94.4,86.45,81.41,70.3,63.54,59,56.31,51.41,48.2,45.1,43.98,43.48,43.75,43.85,43.36,42.57,41.84,41.62,40.95,39.4,38.92,38.19,38.23,38.12,37.74,37.62,37.54,39.18,39.45,38.16,36.85,35.01,33.17,31.43,30.49,29.98,30.71,31.81,31.68,31.55,31.83,32.01,31.26,30.69,30.66,30.53,30.5,30.47,30.17,30.09,29.76,29.32,28.86,28.55,28.4,28.2,28.26,28.3,29,29,27.93,27.91,28.56,28.64,28.49,28.71,28.38,28.07,27.22,26.92,26.44,26.42,26.18,25.81,25.83,25.39,24.96,25.08,25.31,25.59,23.98,23.33,23.15,23.44,23.66,23.93,24.17,24.26,23.73,23.27,23.15,22.86,21.43,19.45,17.79,16.49,15.57,14.1,11.71,10.27]],"sNkrTJaAQHU":[534,41.9,[93.21,77.22,68.4,56.64,49.78,45.83,40.82,39.07,37.01,35.82,34.61,32.82,32.14,32.17,31.26,30.55,30.28,29.06,28.22,27.98,27.58,27.48,25.45,24.81,23.99,23.99,23.69,24.1,22.78,22.03,21.83,22.24,21.8,21.83,21.49,22.03,21.83,21.29,21.09,20.65,20.95,21.09,20.65,20.21,20.11,19.7,20.07,19.64,20.51,20.34,21.43,21.46,20.92,20.18,19.94,19.87,19.53,18.72,18.42,18.69,18.55,18.49,18.28,17.91,17.95,17.51,17.74,17.84,18.08,18.05,18.08,17.74,17.81,17.37,17.4,16.53,16.59,16.59,16.36,16.32,16.46,16.39,16.8,16.76,16.66,16.19,15.99,15.71,15.85,15.85,15.48,15.58,15.68,14.8,13.86,13.25,12,10.48,9.16,8.21]],"ntKqudzvtqE":[578,54.9,[95.47,84.95,77.05,65.91,59.51,55.01,50.23,45.83,43.95,42.19,40.52,39.78,39.06,37.96,37.31,36.85,36.41,35.89,34.72,33.71,33.32,32.91,32.64,32.35,33.15,33.36,32.34,32,30.88,29.92,29.82,29.26,29.19,28.77,27.78,26.88,27.05,27.14,27.18,27.25,27.38,27.27,27.23,27.18,26.84,26.83,26.29,24.91,25.17,25.46,24.6,24.46,24.23,24.55,24.39,24.62,24.84,24.41,23.93,23.67,23.62,23.81,23.84,23.94,23.75,23.3,23.35,22.94,23.02,23.02,22.29,21.92,22.09,22.1,21.1,20.47,20.63,21.24,21.37,19.86,20.06,20.13,20.07,19.97,18.7,18.15,17.75,17.28,16.83,16.63,16.77,16.92,16.63,16.36,14.96,13.81,12.11,10.62,9.55,8.48]],"-Az4ldv16FM":[520,49.8,[93.81,85.38,80.72,67.75,61.93,54.7,49.08,45.5,41.69,40.55,40.15,39.56,39.01,38.28,38.09,37.69,38.04,37.96,36.44,35.52,34.87,32.26,31.12,30.66,30.8,30.74,30.78,30.79,30.95,30.72,30.68,30.4,29.76,28.64,28.65,28.34,28.59,28.87,28.95,28.43,28.29,28.67,28.77,28.77,28.59,28.47,28.34,28.24,28.12,27.96,28.1,28.27,28.64,28.99,28.94,27.63,26.69,25.77,25.48,24.95,24.64,24.32,25.35,23.11,22.39,20.63,20.06,20.21,20.74,20.98,21.4,20.84,19.9,18.12,17.05,16.59,16.38,16.02,15.33,15.31,15.22,15.16,15.33,15.31,15.5,15.31,15.02,14.66,14.44,13.65,12.27,10.41,9.87,9.67,9.48,9,8.1,7.29,6.64,6.19]],"k43WrU3VfY8":[661,56.2,[96.54,83.79,72.08,64.1,60.12,56.38,52.14,48.65,46.39,44.12,42.52,41.55,41.25,40.49,39.42,39.11,40.15,39.04,38.25,37.91,37.15,36.51,36.1,36.52,36.99,36.85,36.34,35.92,35.48,35.62,35.67,35.38,35.38,35.26,35.04,35.37,35.12,34.75,34.09,32.56,32.3,32.52,32.69,33.99,34.52,33.69,34.21,34.46,33.4,34.19,34.54,35.09,34.94,34.12,33.02,32.8,33.03,32.77,29.91,29.7,29.97,28.95,28.74,28.43,27.66,27.13,27.7,28,28.05,28.03,25.73,23.7,22.83,22.03,21.57,21.48,21.77,22.25,23.46,23.2,22.32,21.4,20.89,20.76,20.88,20.65,21.06,20.92,20.73,20.93,21,21.07,21.04,19.68,17.36,15.35,13.61,12.48,11.23,10.01]],"D7ByuNCsOpw":[515,53.8,[96.64,84.82,78.2,67.13,60.44,56.03,53.79,51.43,49.62,47.29,45.99,45.32,44.81,44.26,44.04,43.12,42.52,40.76,38.91,38.57,38.96,39.08,38.7,38.74,36.48,35.84,34.49,34.92,34.35,34.4,34.03,34.54,35.16,35.38,34.92,34.39,34.18,33.86,33.71,33,32.38,32.04,32.71,32.09,32.02,31.38,31.42,30.4,31.25,30.18,30.4,30.5,30.62,30.98,30.77,31.08,31.42,31.01,30.2,29.04,29.36,29.75,30.27,28.13,25.63,25.05,25.66,23.84,23.64,23.13,23.67,22.79,23.03,23.55,23.22,22.73,21.8,21.97,21.24,21.63,21.39,21.68,21.51,21.76,21.21,21.46,21.04,21.98,21.04,21.21,21.43,21.43,21.31,21.09,20.89,20.13,19.05,16.47,14.36,13.51]],"d2h-YTkqQgA":[504,52.5,[90.43,81.91,73.4,62.77,58.51,57.45,51.06,48.94,45.74,45.74,45.74,40.43,38.3,41.49,40.43,35.11,32.98,32.98,34.04,34.04,31.91,32.98,34.04,31.91,31.91,32.98,31.91,31.91,31.91,32.98,30.85,30.85,26.6,27.66,27.66,26.6,27.66,28.72,27.66,25.53,23.4,24.47,25.53,24.47,26.6,26.6,26.6,25.53,26.6,25.53,24.47,24.47,24.47,24.47,23.4,22.34,22.34,23.4,22.34,21.28,21.28,21.28,19.15,20.21,21.28,21.28,21.28,21.28,18.09,17.02,17.02,17.02,13.83,15.96,17.02,15.96,15.96,14.89,14.89,14.89,13.83,13.83,13.83,13.83,13.83,12.77,13.83,12.77,12.77,11.7,11.7,11.7,11.7,10.64,10.64,10.64,9.57,7.45,7.45,6.38]],"InSSRjGowHM":[532,45.0,[96.07,76.35,66.59,58.15,51.53,47.82,45.34,41.78,39.67,38.65,38.21,35.81,35.01,33.41,32.1,32.02,31.95,32.53,31.8,30.71,29.55,29.55,29.04,28.02,27.73,27.66,27.66,27.22,26.93,26.86,27.73,27.29,27.58,26.93,27.22,26.49,26.64,26.42,26.27,25.4,25.69,24.89,24.6,24.24,24.31,23.36,23.8,23.73,23.8,23.8,23.94,23.8,23.51,23.22,22.63,22.27,20.74,20.09,20.45,20.45,19.72,19.51,19.43,19.51,19.65,18.78,18.85,18.41,18.85,19.36,19.29,19.65,19.43,19.21,19,17.9,18.63,18.63,18.05,17.98,17.39,17.83,17.25,17.39,16.38,17.39,17.69,17.18,17.32,17.9,17.76,17.39,17.54,17.39,16.96,17.25,15.36,13.9,11.21,10.04]]};
+const $=(s,p=document)=>p.querySelector(s),all=(s,p=document)=>Array.from(p.querySelectorAll(s));
+$('#theme').onclick=()=>{
+ choice=html.dataset.theme==='dark'?'light':'dark';
+ paint();try{localStorage.setItem('astra-theme-v4',choice)}catch{}
+};
+const box=$('dialog'), full=$('img',box);
+all('.pic').forEach(button=>{
+ button.onclick=()=>{
+  const shot=$('img',button);
+  full.src=shot.src;
+  full.alt=shot.alt;
+  $('#info').textContent=button.dataset.caption;
+  box.showModal();
+ };
+});
+$('#close').onclick=()=>box.close();
+box.onclick=e=>{if(e.target===box||e.target===full)box.close()};
+function setup(group,action){
+ const tabs=all('button',group);
+ function select(i){
+  tabs.forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)));
+  action(i)
+ }
+ tabs.forEach((b,i)=>{
+  b.onclick=()=>select(i);
+  b.onkeydown=e=>{
+   if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
+   e.preventDefault();
+   const n=(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;
+   tabs[n].focus();select(n)
+  }
+ });
+ return select
+}
+const fmt=t=>Math.floor(t/60)+':'+String(t%60).padStart(2,'0');
+function value([len,half,data],t){
+ if(t===30)return half;
+ const k=100*t/len,i=Math.floor(k);
+ if(i>=data.length-1)return data.at(-1);
+ return data[i]+(k-i)*(data[i+1]-data[i])
+}
+function draw(){
+ const page=$('main:not([hidden])'),panel=$('.moment:not([hidden])',page);
+ const full=$('.ranges button:last-child',page).getAttribute('aria-pressed')==='true';
+ const host=$('.chart',panel),raw=panel.dataset.pair.split(',').map(key=>series[key]);
+ const w=Math.max(254,Math.round(host.getBoundingClientRect().width||800));
+ const small=w<600,h=small?222:266,l=small?29:40,r=w-22,top=16,b=h-33;
+ const max=full?Math.max(...raw.map(c=>c[0])):60;
+ const min=full?0:20,x=t=>l+(r-l)*t/max,y=v=>top+(b-top)*(100-v)/(100-min);
+ const grid=full?[100,75,50,25,0]:[100,80,60,40,20];
+ const ticks=full?[0,120,240,360,480,600].filter(t=>t<=max):[0,15,30,45,60];
+ const marks=full?[30,120,240,420]:[15,30,60];
+ let s='<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Остались из 100. К 0:30 — '+raw.map(c=>Math.round(c[1])).join(' и ')+'">';
+ for(const g of grid)s+='<path d="M'+l+' '+y(g)+'H'+r+'" class="grid"/><text x="'+(l-6)+'" y="'+(y(g)+4)+'" text-anchor="end">'+g+'</text>';
+ for(const t of ticks)s+='<text x="'+x(t)+'" y="'+(h-8)+'">'+fmt(t)+'</text>';
+ for(const t of marks)s+='<path d="M'+x(t)+' '+top+'V'+b+'" class="guide"/>';
+ raw.forEach(([len,half,data],j)=>{
+  const pts=data.map((a,i)=>[len*i/100,a]).filter(([t])=>t<=max&&Math.abs(t-30)>.001);
+  pts.push([30,half]);
+  if(!full)pts.push([60,value(raw[j],60)]);
+  pts.sort((a,b)=>a[0]-b[0]);
+  s+='<polyline class="'+(j?'red':'green')+'" points="'+pts.map(([t,v])=>x(t).toFixed(2)+','+y(v).toFixed(2)).join(' ')+'"/>';
+ });
+ marks.forEach(t=>{
+  const vals=raw.map(c=>value(c,t));
+  vals.forEach((v,j)=>{
+   const up=(vals[0]>=vals[1])===(j===0), cy=y(v);
+   const cx=x(t),tx=Math.max(l+12,Math.min(cx+(up?6:-6),r-1));
+   const ty=up?Math.max(top,cy-12):Math.min(b+4,cy+22);
+   s+='<g class="'+(j?'red':'green')+'"><circle cx="'+cx+'" cy="'+cy+'" r="4.3"/><text class="value" x="'+tx+'" y="'+ty+'">'+Math.round(v)+'</text></g>';
+  })
+ });
+ host.innerHTML='<span class="axis">Остались из 100</span>'+s+'</svg>'
+}
+all('main').forEach(page=>{
+ setup($('.pairs',page),i=>{
+  all('.moment',page).forEach((el,k)=>el.hidden=i!==k);
+  draw()
+ });
+ setup($('.ranges',page),draw)
+});
+setup($('.period'),i=>{
+ const rows=all('#cm .stage'),val=row=>Number(row.dataset[i?'long':'short']);
+ const max=Math.max(...rows.map(val)),avg=i?6:3;
+ $('#cm .typical').textContent='Обычно уходят '+avg+' из 100';
+ $('#cm .map').style.setProperty('--norm',(100*avg/max)+'%');
+ rows.forEach(row=>{
+  const n=val(row);row.hidden=!n;
+  if(!n)return;
+  row.className='stage '+(n>avg?'red':'green');
+  $('.metric',row).innerHTML=(n===1?'Ушёл ':'Ушли ')+'<strong>'+n+'</strong> из 100';
+  $('i',row).style.width=(100*n/max)+'%';
+ })
+});
+const selectChannel=setup($('.chan'),i=>{
+ $('#cm').hidden=i===1;$('#cu').hidden=i===0;draw();
+});
+selectChannel(location.hash==='#cu'?1:0);
+window.addEventListener('hashchange',()=>selectChannel(location.hash==='#cu'?1:0));
+window.addEventListener('resize',draw);
+
+
+</script></body></html>
